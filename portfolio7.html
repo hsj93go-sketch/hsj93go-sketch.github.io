@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Designer Portfolio — Tachyons</title>
+
+  <!-- Tachyons CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/tachyons@4.12.0/css/tachyons.min.css"/>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --bg-dark: #030315;
+      --glass: rgba(255,255,255,0.03);
+      --accentA: #6EE7B7; /* mint */
+      --accentB: #60A5FA; /* blue */
+      --accentC: #F472B6; /* pink */
+      --neon: 0 6px 30px rgba(96,165,250,0.12);
+    }
+
+    html,body{height:100%; margin:0; background:var(--bg-dark); color:#e8f0ff; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+    /* ===== NAV ===== */
+    .nav-fixed {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      background: linear-gradient(90deg, rgba(2,6,23,0.6), rgba(2,6,23,0.45));
+      backdrop-filter: blur(6px);
+    }
+    .nav-link { color: #cfe9ff; }
+    .nav-link:hover { color: var(--accentB); text-decoration: none; transform: translateY(-2px); }
+
+    /* mobile menu */
+    .mobile-menu { display:none; background: rgba(6,7,23,0.8); }
+    @media (max-width: 768px){ .mobile-menu { display:block; } .desktop-menu { display:none; } }
+
+    /* ===== HERO / PARALLAX ===== */
+    .hero {
+      height: 92vh;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center;
+      background-image: url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; /* parallax */
+      position: relative;
+    }
+    /* mobile fallback: disable fixed */
+    @media (max-width: 768px){ .hero{ background-attachment: scroll; padding:6rem 1.5rem; } }
+
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.35));
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: var(--neon);
+      max-width: 1000px;
+    }
+    .hero-title { font-size: clamp(28px, 6vw, 56px); letter-spacing: -1px; font-weight:800; color:#dbeafe; }
+    .hero-sub { color:#bcd9ff; margin-top:0.5rem; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: clamp(48px,6vw,96px) 1.5rem; }
+    .section-title { font-weight:800; color:#dbeafe; font-size: clamp(20px,3vw,28px); margin-bottom:1rem; text-align:center; }
+
+    /* ===== CARDS ===== */
+    .project-card {
+      background: var(--glass);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .45s cubic-bezier(.2,.9,.2,1), box-shadow .35s;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+    .project-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 30px 80px rgba(96,165,250,0.12); }
+    .project-img { width:100%; height:220px; object-fit:cover; display:block; }
+
+    /* ===== DONUT SKILLS ===== */
+    .skills-grid { display:flex; gap:1.4rem; flex-wrap:wrap; justify-content:center; align-items:center; }
+    .donut-card {
+      width:150px; padding:12px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      text-align:center; box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .donut-card.active { transform: translateY(-6px); box-shadow: 0 30px 80px rgba(96,165,250,0.12); }
+
+    .donut-svg { width:120px; height:120px; display:block; margin:0 auto; transform: rotate(-90deg); }
+    .donut-bg { fill:none; stroke: rgba(255,255,255,0.06); stroke-width:12; }
+    .donut-ring { fill:none; stroke-linecap:round; stroke-width:12; transition: stroke-dashoffset 1.4s cubic-bezier(.2,.9,.2,1); }
+    .donut-center { position: relative; width:120px; height:120px; margin-top:-120px; display:flex; align-items:center; justify-content:center; transform: rotate(90deg); }
+    .donut-percent { font-weight:800; font-size:18px; color:#e8f0ff; text-shadow: 0 6px 18px rgba(96,165,250,0.08); }
+
+    /* ===== ANIMATIONS: FadeIn on scroll ===== */
+    .reveal { opacity:0; transform: translateY(28px); transition: all 0.9s cubic-bezier(.2,.9,.2,1); }
+    .reveal.visible { opacity:1; transform: translateY(0); }
+
+    /* small responsive tweaks */
+    @media (max-width:1024px){
+      .project-img { height:180px; }
+    }
+    @media (max-width:640px){
+      .project-img { height:150px; }
+      .skills-grid { gap:1rem; }
+      .donut-card { width:130px; }
+    }
+
+    /* footer */
+    footer{ padding:28px 1.5rem; text-align:center; color:#9fb7d8; }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav-fixed pv2">
+    <div class="mw9 center flex items-center justify-between ph3">
+      <div class="flex items-center">
+        <a class="fw7 f5 link dim white" href="#home" aria-label="home">Kitae • Game Designer</a>
+      </div>
+
+      <!-- desktop -->
+      <nav class="desktop-menu">
+        <ul class="list pa0 ma0 flex items-center">
+          <li class="mr4"><a class="nav-link link dim" href="#about">About</a></li>
+          <li class="mr4"><a class="nav-link link dim" href="#skills">Skills</a></li>
+          <li class="mr4"><a class="nav-link link dim" href="#projects">Projects</a></li>
+          <li><a class="nav-link link dim" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- mobile toggle -->
+      <div class="mobile-menu-icon dn" id="mobileIcon">
+        <button class="ba b--black-10 bg-transparent white pv1 ph2 br2">
+          <i class="fa fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu (hidden by default) -->
+    <div id="mobileMenu" class="mobile-menu pa3 tl">
+      <ul class="list pl0">
+        <li class="pv2"><a class="nav-link link dim" href="#about">About</a></li>
+        <li class="pv2"><a class="nav-link link dim" href="#skills">Skills</a></li>
+        <li class="pv2"><a class="nav-link link dim" href="#projects">Projects</a></li>
+        <li class="pv2"><a class="nav-link link dim" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO (PARALLAX) -->
+  <section id="home" class="hero">
+    <div class="hero-overlay">
+      <h1 class="hero-title">Designing Play — Kitae</h1>
+      <p class="hero-sub mt2">System Design · Level Flow · Narrative · Prototyping</p>
+      <div class="mt3">
+        <a href="#projects" class="link dim br2 ph3 pv2 bg-near-white black b--transparent">View Portfolio</a>
+        <a href="#contact" class="link dim br2 ph3 pv2 ml3 b--transparent white" style="background:transparent; border:1px solid rgba(255,255,255,0.06);">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="mt4">
+    <div class="mw8 center ph3 reveal" role="region" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" class="section-title">About Me</h2>
+      <div class="flex-ns flex-column flex-row-l items-center">
+        <div class="w-40-l w-100 pa2">
+          <img src="https://picsum.photos/seed/profile/800/600" alt="profile image" class="db w-100 br3" />
+        </div>
+        <div class="w-60-l w-100 pa2">
+          <h3 class="f4 fw7" style="color:var(--accentA)">Hi — I'm Kitae</h3>
+          <p class="lh-copy" style="color:#cfe9ff">
+            Player-first game designer focusing on system design, level pacing and narrative integration.
+            I iterate quickly with prototypes, user testing and data-informed balancing.
+            Tools: Unity (prototype), Google Sheets, Figma, Notion.
+          </p>
+          <ul class="list ph0 pv2">
+            <li class="pv1"><strong>5+ years</strong> of cross-genre design (RPG, puzzle, sim)</li>
+            <li class="pv1"><strong>Key strengths:</strong> game loop design, economy tuning, narrative branching</li>
+            <li class="pv1"><strong>Deliverables:</strong> GDD, balancing tables, playable prototypes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX BREAK -->
+  <div style="height:40vh; background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80'); background-attachment: fixed; background-position:center; background-size:cover;"></div>
+
+  <!-- SKILLS -->
+  <section id="skills" class="mt4">
+    <div class="mw8 center ph3">
+      <h2 class="section-title">Skills — Dynamic Metering</h2>
+
+      <div class="skills-grid mt3">
+
+        <!-- Donut 1 -->
+        <div class="donut-card reveal" data-score="92" data-color="var(--accentA)" aria-label="Game System 92 percent">
+          <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="donut-bg" cx="60" cy="60" r="48"></circle>
+            <circle class="donut-ring" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <div class="donut-center"><div class="donut-percent">0%</div></div>
+          <div class="mt2 fw6">Game System</div>
+        </div>
+
+        <!-- Donut 2 -->
+        <div class="donut-card reveal" data-score="88" data-color="var(--accentB)" aria-label="Level Design 88 percent">
+          <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="donut-bg" cx="60" cy="60" r="48"></circle>
+            <circle class="donut-ring" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <div class="donut-center"><div class="donut-percent">0%</div></div>
+          <div class="mt2 fw6">Level Design</div>
+        </div>
+
+        <!-- Donut 3 -->
+        <div class="donut-card reveal" data-score="78" data-color="var(--accentC)" aria-label="Narrative 78 percent">
+          <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="donut-bg" cx="60" cy="60" r="48"></circle>
+            <circle class="donut-ring" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <div class="donut-center"><div class="donut-percent">0%</div></div>
+          <div class="mt2 fw6">Narrative Design</div>
+        </div>
+
+        <!-- Donut 4 -->
+        <div class="donut-card reveal" data-score="84" data-color="#F59E0B" aria-label="Economy 84 percent">
+          <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="donut-bg" cx="60" cy="60" r="48"></circle>
+            <circle class="donut-ring" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <div class="donut-center"><div class="donut-percent">0%</div></div>
+          <div class="mt2 fw6">Economy</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="mt4">
+    <div class="mw8 center ph3">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="cf">
+        <div class="fl w-100 w-33-l pa2">
+          <article class="project-card reveal">
+            <img class="project-img" src="game01.jpg" alt="Action RPG">
+            <div class="pa3">
+              <h4 class="fw7">Action RPG — Combat Prototype</h4>
+              <p class="mt2" style="color:#cfe9ff">스킬 트리 및 밸런스 테이블, 전투 루프 설계</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="fl w-100 w-33-l pa2">
+          <article class="project-card reveal">
+            <img class="project-img" src="game02.jpg" alt="Puzzle Game">
+            <div class="pa3">
+              <h4 class="fw7">Puzzle Adventure</h4>
+              <p class="mt2" style="color:#cfe9ff">레벨 커브 설계 및 UX 튜닝, 튜토리얼 플로우</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="fl w-100 w-33-l pa2">
+          <article class="project-card reveal">
+            <img class="project-img" src="game03.jpg" alt="Simulation">
+            <div class="pa3">
+              <h4 class="fw7">City Sim — Economy Model</h4>
+              <p class="mt2" style="color:#cfe9ff">자원흐름·보상 체계 설계, 밸런스 시뮬레이션</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="mt4">
+    <div class="mw7 center ph3">
+      <h2 class="section-title">Contact</h2>
+      <div class="pa3 bg-near-black br3 contact-card" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow:0 12px 40px rgba(2,6,23,0.6);">
+        <p class="mb3">프로젝트 협업 또는 포지션 문의는 이메일로 연락 주세요.</p>
+        <p><a class="link dim" href="mailto:kitae@example.com">kitae@example.com</a> · <a class="link dim" href="#" style="color:var(--accentB)">LinkedIn</a> · <a class="link dim" href="#" style="color:var(--accentC)">ArtStation</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt4 pb4">
+    <div class="mw9 center tc" style="color:#9fb7d8">© <span id="yr"></span> Kitae — Game Designer</div>
+  </footer>
+
+  <script>
+    // small helper: show/hide mobile menu
+    (function(){
+      const mobileIcon = document.getElementById('mobileIcon');
+      const mobileMenu = document.getElementById('mobileMenu');
+      // show mobile icon only on small screens
+      function updateMobileIcon(){
+        if(window.innerWidth <= 768){
+          mobileIcon.classList.remove('dn');
+          mobileMenu.style.display = 'none';
+        } else {
+          mobileIcon.classList.add('dn');
+          mobileMenu.style.display = 'none';
+        }
+      }
+      updateMobileIcon();
+      window.addEventListener('resize', updateMobileIcon);
+
+      mobileIcon && mobileIcon.addEventListener('click', ()=>{
+        if(mobileMenu.style.display === 'block') mobileMenu.style.display = 'none';
+        else mobileMenu.style.display = 'block';
+      });
+
+      // close menu when clicking a link
+      Array.from(document.querySelectorAll('#mobileMenu a')).forEach(a=>{
+        a.addEventListener('click', ()=> mobileMenu.style.display = 'none');
+      });
+    })();
+
+    // Smooth internal link scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length > 1){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // ---------- Reveal on scroll for generic elements ----------
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        } else {
+          // optionally remove to allow re-animate when re-entering
+          entry.target.classList.remove('visible');
+        }
+      });
+    },{threshold:0.2});
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ---------- Donut (SVG) Skill Animation: animate each time section enters view ----------
+    const donutCards = Array.from(document.querySelectorAll('.donut-card'));
+
+    function initDonuts(){
+      donutCards.forEach(card=>{
+        const circle = card.querySelector('.donut-ring');
+        // r from markup
+        const r = circle.getAttribute('r') || 48;
+        const radius = Number(r);
+        const circumference = 2 * Math.PI * radius;
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = `${circumference}`; // hidden initially
+        // color
+        const color = card.dataset.color || '#60A5FA';
+        circle.style.stroke = color;
+        // center percent initial
+        const pct = card.querySelector('.donut-percent');
+        if(pct) pct.textContent = '0%';
+      });
+    }
+    initDonuts();
+
+    // Observe skills section to animate each time it enters viewport
+    const skillsSection = document.getElementById('skills');
+    const skillsObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          // animate in
+          donutCards.forEach((card, i)=>{
+            setTimeout(()=> animateDonut(card), i*220);
+          });
+        } else {
+          // reset when leaving view so it can replay next time
+          donutCards.forEach(card=> resetDonut(card));
+        }
+      });
+    }, {threshold:0.35});
+    if(skillsSection) skillsObserver.observe(skillsSection);
+
+    function animateDonut(card, duration=1400){
+      const circle = card.querySelector('.donut-ring');
+      const radius = Number(circle.getAttribute('r') || 48);
+      const circumference = 2 * Math.PI * radius;
+      const target = Math.max(0, Math.min(100, Number(card.dataset.score || 0)));
+      // reset quickly
+      circle.style.transition = 'none';
+      circle.style.strokeDashoffset = `${circumference}`;
+      const pctEl = card.querySelector('.donut-percent');
+      if(pctEl) pctEl.textContent = '0%';
+      void circle.offsetWidth;
+      // animate
+      setTimeout(()=>{
+        circle.style.transition = `stroke-dashoffset ${duration}ms cubic-bezier(.2,.9,.2,1)`;
+        const offset = circumference * (1 - target/100);
+        circle.style.strokeDashoffset = `${offset}`;
+        // simple count-up
+        if(pctEl){
+          const startTime = performance.now();
+          function tick(now){
+            const t = Math.min(1, (now - startTime)/duration);
+            const eased = 1 - Math.pow(1-t, 3); // easeOutCubic-like
+            const curr = Math.floor(eased * target);
+            pctEl.textContent = `${curr}%`;
+            if(t < 1) requestAnimationFrame(tick);
+            else pctEl.textContent = `${target}%`;
+          }
+          requestAnimationFrame(tick);
+        }
+      }, 60);
+      // glow
+      card.classList.add('active');
+      setTimeout(()=> card.classList.remove('active'), duration + 300);
+    }
+
+    function resetDonut(card){
+      const circle = card.querySelector('.donut-ring');
+      const radius = Number(circle.getAttribute('r') || 48);
+      const circumference = 2 * Math.PI * radius;
+      circle.style.transition = 'stroke-dashoffset 200ms linear';
+      circle.style.strokeDashoffset = `${circumference}`;
+      const pctEl = card.querySelector('.donut-percent');
+      if(pctEl) pctEl.textContent = '0%';
+    }
+
+    // ---------- project cards reveal (one-time) ----------
+    const projCards = document.querySelectorAll('.project-card');
+    const projObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          projObserver.unobserve(entry.target); // one-time reveal
+        }
+      });
+    }, {threshold:0.25});
+    projCards.forEach(c=> projObserver.observe(c));
+
+    // set footer year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

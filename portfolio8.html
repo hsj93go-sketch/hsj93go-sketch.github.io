@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Game Designer Portfolio — 김기태</title>
+
+  <!-- Ant Design CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/antd/5.10.1/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/antd/5.10.1/antd.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #0b0c1f;
+      color: #e8f3ff;
+      scroll-behavior: smooth;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== NAVBAR ===== */
+    .ant-layout-header {
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo { font-weight: 900; color: #60a5fa; font-size: 1.4rem; }
+    .menu a { margin-left: 1.8rem; color: #fff; font-weight: 600; }
+    .menu a:hover { opacity: 0.7; }
+
+    /* Hamburger mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right:0; bottom:0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .mobile-menu a {
+      display:block;
+      font-size:1.6rem;
+      margin: 1rem 0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 95vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background: url('https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+      position: relative;
+    }
+    .hero-inner {
+      background: rgba(0,0,0,0.5);
+      padding: 3rem 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .hero-inner h1 { font-size:clamp(36px,6vw,64px); font-weight:900; margin-bottom:1rem; }
+    .hero-inner p { font-size:1.1rem; line-height:1.6; }
+    .hero-inner .ant-btn { margin-top:1rem; margin-right:1rem; color:#333; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 100px 2rem; }
+    .section-title { text-align:center; font-size:2rem; font-weight:900; margin-bottom:60px; color:#dff6ff; }
+
+    /* ===== ABOUT ===== */
+    .about-img {
+      width:100%;
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    /* ===== PROJECT CARD ===== */
+    .project-card {
+      background: rgba(255,255,255,0.03);
+      border-radius:12px;
+      overflow:hidden;
+      transition: transform 0.4s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow:0 20px 60px rgba(96,165,250,0.2);
+    }
+    .project-card img { width:100%; height:200px; object-fit:cover; }
+
+    /* ===== SKILLS GAUGE (Analog meter) ===== */
+    .skills-container { display:flex; justify-content:center; flex-wrap:wrap; gap:2.5rem; }
+    /* GAUGE IMPROVED */
+    .gauge {
+        width:140px; height:140px; position:relative; border-radius:50%;
+        background: rgba(255,255,255,0.02);
+        box-shadow:0 10px 30px rgba(0,0,0,0.5);
+        display:flex; justify-content:center; align-items:center;
+        background-image:url("meter.png");
+        background-position: center center;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+    }
+    .gauge svg { width:100%; height:100%; transform: rotate(-90deg); }
+    .gauge .needle {
+        stroke-width:2;
+        transform-origin: 50% 50%;
+        transition: transform 1.5s cubic-bezier(.5,.1,.3,1);
+    }
+    .gauge .label {
+        position:absolute; width:100%; text-align:center; bottom:-1.8rem;
+        font-weight:700; color:#fff;
+    }
+    .gauge .tick {
+        stroke: rgba(255,255,255,0.3);
+        stroke-width: 1;
+    }
+    .gauge .tick-major {
+        stroke-width: 2;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-card {
+      max-width:600px;
+      margin: 0 auto;
+      background: rgba(0,0,0,0.45);
+      padding: 2rem;
+      border-radius:12px;
+      box-shadow:0 12px 50px rgba(0,0,0,0.7);
+      text-align:center;
+    }
+
+    .cari {
+        width:20%; margin:36px auto;
+    }
+
+    /* ===== FOOTER ===== */
+    footer { text-align:center; padding:2rem; color:#9fb7d8; }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:768px){
+      .menu { display:none; }
+      .hamburger { display:block; cursor:pointer; }
+      .cari { width:80%; }
+    }
+    @media(min-width:769px) and (max-width: 1023px){
+       .hamburger { display:none; }
+       .cari { width:40%; } 
+    }    
+    @media(min-width:1024px){
+      .hamburger { display:none; }
+      .cari {
+        width:20%; margin:0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<div class="ant-layout-header">
+  <div class="logo">KITAE • Game Designer</div>
+  <div class="menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="hamburger">
+    <span id="mobileToggle" style="font-size:1.5rem; color:#fff; cursor:pointer;">☰</span>
+  </div>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <div class="hero-inner">
+    <h1>김기태 — Game Designer</h1>
+    <p>레벨·시스템·내러티브 설계 기반 플레이 경험 중심 기획</p>
+    <button class="ant-btn ant-btn-primary" onclick="location.href='#projects'">포트폴리오</button>
+    <button class="ant-btn" onclick="location.href='#contact'">연락하기</button>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="ant-row ant-row-center ant-row-align-middle" style="gap:2rem; flex-wrap:wrap;">
+    <div class="ant-col ant-col-xs-24 ant-col-md-10">
+        <div class="cari">
+            <img src="cari.jpg" class="about-img">
+        </div>
+    </div>
+    <div class="ant-col ant-col-xs-24 ant-col-md-12">
+      <h3 style="color:#5eead4;">안녕하세요, 김기태입니다.</h3>
+      <p>플레이어 중심의 몰입 경험 설계 전문가입니다.<br>
+        <strong>시스템/레벨/경제/내러티브 설계</strong>에 특화되어 있으며 프로토타입과 유저테스트를 통해 최적화된 게임 루프를 제작합니다.<br>
+        사용 툴: Unity / Figma / Notion / Google Sheets
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-container">
+    <div class="gauge" data-score="92" data-color="#5eead4"></div>
+    <div class="gauge" data-score="87" data-color="#60a5fa"></div>
+    <div class="gauge" data-score="78" data-color="#f472b6"></div>
+    <div class="gauge" data-score="84" data-color="#fca311"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Selected Projects</h2>
+  <div class="ant-row" style="gap:2rem; flex-wrap:wrap; justify-content:center;">
+    <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-7">
+      <div class="project-card">
+        <img src="game01.jpg">
+        <div style="padding:16px;">
+          <h4>Action RPG — Combat Prototype</h4>
+          <p>스킬 트리 설계 · 밸런스 셋업 · PvE 레벨 디자인</p>
+        </div>
+      </div>
+    </div>
+    <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-7">
+      <div class="project-card">
+        <img src="game02.jpg">
+        <div style="padding:16px;">
+          <h4>Puzzle Adventure</h4>
+          <p>레벨 커브 최적화 · UX 튜닝 · 직관적 튜토리얼 설계</p>
+        </div>
+      </div>
+    </div>
+    <div class="ant-col ant-col-xs-24 ant-col-sm-12 ant-col-lg-7">
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=60">
+        <div style="padding:16px;">
+          <h4>City Simulation — Economy Model</h4>
+          <p>자원 흐름·보상 설계 · 장기 유지 설계</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-card">
+    <h4 style="color:#60a5fa;">함께 프로젝트를 만들어보아요</h4>
+    <p>📩 <a href="mailto:kitae@example.com" style="color:#5eead4;">kitae@example.com</a></p>
+    <p>SNS: Instagram · X · ArtStation</p>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> 김기태 — Game Designer
+</footer>
+
+<script>
+  // ===== MOBILE MENU =====
+  const toggle = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click',()=> mobileMenu.style.display = mobileMenu.style.display==='flex'?'none':'flex');
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=> mobileMenu.style.display='none'));
+
+  // ===== FOOTER YEAR =====
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const target=document.querySelector(a.getAttribute('href'));
+      if(target){e.preventDefault(); target.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+
+  // ===== ANALOG GAUGE ANIMATION =====
+  const gauges = document.querySelectorAll('.gauge');
+  gauges.forEach(g=>{
+    const score = g.dataset.score;
+    const color = g.dataset.color;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 100 100");
+    const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    circle.setAttribute("cx","50"); circle.setAttribute("cy","50"); circle.setAttribute("r","45");
+    circle.setAttribute("fill","none"); circle.setAttribute("stroke","#223"); circle.setAttribute("stroke-width","5");
+    const needle = document.createElementNS("http://www.w3.org/2000/svg","line");
+    needle.setAttribute("x1","50"); needle.setAttribute("y1","50"); needle.setAttribute("x2","50"); needle.setAttribute("y2","5");
+    needle.setAttribute("stroke",color); needle.setAttribute("stroke-width","3"); needle.classList.add('needle');
+    svg.appendChild(circle); svg.appendChild(needle);
+    g.appendChild(svg);
+    const label = document.createElement("div"); label.className="label"; label.textContent="0%"; g.appendChild(label);
+    g.needle = needle; g.label = label; g.target = score;
+  });
+
+  const gaugeObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const g = entry.target;
+        let val=0;
+        const interval = setInterval(()=>{
+          if(val>=g.target){clearInterval(interval);}
+          g.label.textContent = val+'%';
+          const deg = val*1.8; // 100% = 180deg
+          g.needle.style.transform = `rotate(${deg}deg)`;
+          val++;
+        },15);
+      }
+    });
+  },{threshold:0.5});
+
+  gauges.forEach(g=>gaugeObserver.observe(g));
+</script>
+
+</body>
+</html>

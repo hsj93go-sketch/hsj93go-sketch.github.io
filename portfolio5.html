@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Game Designer Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Semantic UI -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Noto Sans KR', sans-serif;
+        background: #0d0f22;
+        color: white;
+        scroll-behavior: smooth;
+    }
+
+    /* Parallax */
+    .parallax {
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 4rem;
+        font-family: 'Orbitron', sans-serif;
+        text-transform: uppercase;
+        animation: fadeInUp 1.4s ease-out both;
+    }
+
+    .overlay {
+        backdrop-filter: blur(2px) brightness(0.7);
+        padding: 30px 50px;
+        border-radius: 8px;
+    }
+
+    section {
+        padding: 100px 10%;
+    }
+    h2.section-title {
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        margin-bottom: 50px;
+        font-size: 2.5em;
+        animation: fadeIn 1s ease forwards;
+    }
+
+    /* Skill Donut */
+    .donut-wrapper {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeInUp 1.2s ease both;
+    }
+    .donut {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 20px solid rgba(255,255,255,0.08);
+        position: relative;
+        transform: rotate(-90deg);
+    }
+    .donut-fill {
+        margin-left: -20px;
+        margin-top: -20px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 14px solid #1ec9ff;
+        clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
+        transform-origin: center;
+        transform: rotate(0deg);
+        transition: transform 2s ease-out;
+    }
+    .donut-text {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        transform: rotate(90deg);
+        font-size: 1.3em;
+        font-weight:bold;
+    }
+
+    /* Card Animation */
+    .project-card {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: .8s;
+    }
+    .project-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Fade Anim */
+    @keyframes fadeInUp {
+        0% {opacity:0; transform: translateY(20px);}
+        100% {opacity:1; transform: translateY(0);}
+    }
+    @keyframes fadeIn {
+        0% {opacity:0;}
+        100% {opacity:1;}
+    }
+
+    /* Navigation */
+    .ui.menu {
+        background: rgba(0,0,0,0.65) !important;
+        backdrop-filter: blur(5px);
+        border: none !important;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAV BAR -->
+<div class="ui fixed menu inverted">
+    <a class="item" href="#home">Home</a>
+    <a class="item" href="#about">About</a>
+    <a class="item" href="#skills">Skills</a>
+    <a class="item" href="#projects">Projects</a>
+    <a class="item" href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<div id="home" class="parallax" style="background-image:url('https://images.unsplash.com/photo-1604076913837-52ab5629fba5?auto=format&fit=crop&w=1500&q=80');">
+    <div class="overlay">
+        <h1 class="hero-title">Game Designer</h1>
+        <p>Creative Mind | System Mechanics | UX Driven</p>
+        <button class="ui large primary button" onclick="location.href='#projects'">Portfolio ↓</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="ui stackable grid centered">
+        <div class="seven wide column">
+            <p>
+                플레이어 경험 중심의 시스템 설계를 핵심으로,  
+                밸런스 기획과 내러티브 흐름을 통합하여  
+                몰입감 있는 게임을 만듭니다.<br><br>
+                기획 문서 작성, 레벨 구조 설계,  
+                게임 경제 시스템 설계에 특화되어 있습니다.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- PARALLAX BREAK -->
+<div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=1500&q=80');"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">Skill Set</h2>
+    <div class="ui four column stackable grid centered">
+
+        <!-- Each Donut -->
+        <div class="column donut-wrapper" data-score="85">
+            <div class="donut"><div class="donut-fill"></div></div>
+            <div class="donut-text">85%</div>
+            Game System Design
+        </div>
+
+        <div class="column donut-wrapper" data-score="90">
+            <div class="donut"><div class="donut-fill"></div></div>
+            <div class="donut-text">90%</div>
+            Level Design
+        </div>
+
+        <div class="column donut-wrapper" data-score="75">
+            <div class="donut"><div class="donut-fill"></div></div>
+            <div class="donut-text">75%</div>
+            UI/UX Design
+        </div>
+
+        <div class="column donut-wrapper" data-score="80">
+            <div class="donut"><div class="donut-fill"></div></div>
+            <div class="donut-text">80%</div>
+            Game Economy
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">Selected Projects</h2>
+
+    <div class="ui three stackable cards">
+        <div class="ui card project-card">
+            <div class="image"><img src="https://placehold.co/400x250/222/eee?text=Action+RPG+Prototype"></div>
+            <div class="content">
+                <div class="header">Action RPG Prototype</div>
+                <div class="description">전투 시스템 및 스킬 트리 구조 설계</div>
+            </div>
+        </div>
+
+        <div class="ui card project-card">
+            <div class="image"><img src="https://placehold.co/400x250/222/eee?text=Mobile+Puzzle+Game"></div>
+            <div class="content">
+                <div class="header">Puzzle Adventure</div>
+                <div class="description">레벨 커브 및 난이도 설계</div>
+            </div>
+        </div>
+
+        <div class="ui card project-card">
+            <div class="image"><img src="https://placehold.co/400x250/222/eee?text=VR+Experience"></div>
+            <div class="content">
+                <div class="header">VR Exploration</div>
+                <div class="description">VR UX 설계 및 사용자 관찰 리서치</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="ui centered grid">
+        <div class="eight wide column">
+            <p class="center aligned">
+                Kimkitae Portfolio
+                Email: game.creator@studio.com<br>
+                LinkedIn | ArtStation | Notion Portfolio
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="ui center aligned inverted segment">
+    © 2025 Game Designer Portfolio
+</footer>
+
+<!-- Script -->
+<script>
+    // Scroll skill animation
+    const donuts = document.querySelectorAll(".donut-wrapper");
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if(e.isIntersecting){
+                let el = e.target;
+                let score = el.dataset.score;
+                let fill = el.querySelector(".donut-fill");
+                fill.style.transform = `rotate(${score * 3.6}deg)`;
+            }
+        });
+    }, {threshold:0.5});
+    donuts.forEach(d => obs.observe(d));
+
+    // Card fade-in
+    const cards = document.querySelectorAll(".project-card");
+    const showCards = () => {
+        cards.forEach((c, i) => {
+            setTimeout(() => c.classList.add("visible"), i * 200);
+        });
+    };
+    new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) showCards() })
+    }).observe(document.querySelector("#projects"));
+</script>
+
+</body>
+</html>

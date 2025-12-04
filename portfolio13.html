@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Designer Portfolio — Chakra UI</title>
+
+<!-- Chakra UI CDN -->
+<link rel="stylesheet" href="https://unpkg.com/@chakra-ui/core@1.8.0/dist/chakra-ui.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background:#0a0a23; 
+    color:#e6eef8; 
+    margin:0; 
+    scroll-behavior: smooth;
+  }
+
+  a { text-decoration:none; }
+
+  /* NAVBAR */
+  .navbar {
+    position: sticky;
+    top:0;
+    z-index:100;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 10px 20px;
+  }
+  .navbar .brand { color:#60a5fa; font-weight:700; font-size:1.5rem; }
+  .navbar .menu { display:flex; gap:16px; }
+  .navbar .menu a { color:#e6eef8; font-weight:500; }
+  .hamburger { display:none; background:none; border:none; color:#e6eef8; font-size:1.5rem; cursor:pointer; }
+
+  @media(max-width:768px){
+    .navbar .menu { display:none; flex-direction:column; position:absolute; top:60px; right:20px; background:#11112c; padding:20px; border-radius:12px; }
+    .navbar .menu.active { display:flex; }
+    .hamburger { display:block; }
+  }
+
+  /* HERO / PARALLAX */
+  .hero {
+    height:90vh;
+    background-image:url('https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1600&q=80');
+    background-attachment: fixed;
+    background-position:center;
+    background-size:cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .hero .lead {
+    background: rgba(0,0,0,0.5);
+    padding:50px 60px;
+    border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  .hero h1 { font-size:clamp(36px,5vw,64px); margin-bottom:12px; }
+  .hero p { font-size:1.2rem; opacity:0.95; margin-bottom:20px; }
+
+  /* SECTIONS */
+  section { padding:80px 20px; }
+  .section-title { text-align:center; font-size:2rem; font-weight:700; margin-bottom:40px; color:#60a5fa; }
+
+  /* PROJECT CARDS */
+  .projects { display:flex; flex-wrap:wrap; gap:24px; justify-content:center; }
+  .project-card { background:#11112c; border-radius:12px; overflow:hidden; width:300px; transition: transform 0.4s, box-shadow 0.4s; cursor:pointer; }
+  .project-card:hover { transform: translateY(-10px); box-shadow:0 20px 60px rgba(96,165,250,0.25); }
+  .project-card img { width:100%; height:200px; object-fit:cover; }
+  .project-card .card-body { padding:16px; }
+
+  /* SKILLS */
+  .skills-grid { display:flex; flex-wrap:wrap; gap:36px; justify-content:center; }
+  .skill-card { width:140px; text-align:center; }
+  .skill-character { width:80px; height:100px; margin:0 auto; position:relative; background:#11112c; border-radius:8px; overflow:hidden; }
+  .skill-fill { position:absolute; bottom:0; width:100%; background:linear-gradient(180deg,#60a5fa,#5eead4); height:0%; transition: height 2s ease-out; }
+  .skill-label { margin-top:12px; font-weight:700; color:#fff; }
+
+  /* CONTACT CARD */
+  .contact-card { background:#11112c; padding:30px; border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,0.6); max-width:600px; margin:0 auto; text-align:center; }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="brand">SEONGJIN</div>
+  <div class="menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="hamburger">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="lead">
+    <h1>황성진 — Game Designer</h1>
+    <p>시스템 설계 · 레벨 디자인 · 내러티브 설계<br>플레이어 중심의 몰입 경험 디자인</p>
+    <div>
+      <button class="chakra-button chakra-button--primary" onclick="location.href='#projects'">포트폴리오 보기</button>
+      <button class="chakra-button chakra-button--outline" onclick="location.href='#contact'">연락하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:24px; align-items:center;">
+    <img src="sample02.png" alt="profile" style="border-radius:12px; width:300px; height:auto;">
+    <div style="max-width:600px; color:#fff;">
+      <h4 style="color:#5eead4;">안녕하세요, 황성진입니다</h4>
+      <p>플레이어 경험을 최우선으로 두는 게임 기획자입니다. <strong>밸런스 설계, 레벨 흐름, 보상 시스템</strong> 전문이며, 프로토타이핑과 유저테스트를 통해 최적화된 게임 루프를 구현합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card" data-score="90">
+      <div class="skill-character">
+        <div class="skill-fill"></div>
+      </div>
+      <div class="skill-label">Game System</div>
+    </div>
+    <div class="skill-card" data-score="80">
+      <div class="skill-character">
+        <div class="skill-fill"></div>
+      </div>
+      <div class="skill-label">Level Design</div>
+    </div>
+    <div class="skill-card" data-score="75">
+      <div class="skill-character">
+        <div class="skill-fill"></div>
+      </div>
+      <div class="skill-label">Narrative Design</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Selected Projects</h2>
+  <div class="projects">
+    <div class="project-card">
+      <img src="sample02.png" alt="">
+      <div class="card-body">
+        <h4>Action RPG — Etarnal Phanthom</h4>
+        <p>컨셉 · 시나리오 · 스킬 트리 설계 · 밸런스 셋업 · 레벨 디자인</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="sample03.png" alt="">
+      <div class="card-body">
+        <h4>Z-Star</h4>
+        <p>레벨 커브 최적화 · UX 튜닝 · 직관적 튜토리얼 설계</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="sample04.png" alt="">
+      <div class="card-body">
+        <h4>3D Modeling</h4>
+        <p>3d 모델링 작업물</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Contact & Links</h2>
+  <div class="contact-card">
+    <h4 style="color:#60a5fa;">Let's build something together</h4>
+    <p>문의: <a href="mailto:nghkdtjdwls@naver.com" style="color:#5eead4;">nghkdtjdwls@naver.com</a></p>
+    <p>SNS: <a href="#" style="color:#f472b6;">Instagram</a> · <a href="#" style="color:#60a5fa;">X</a> · <a href="#" style="color:#5eead4;">ArtStation</a></p>
+  </div>
+</section>
+
+<footer style="text-align:center; padding:20px; color:#888;">© 2025 황성진 — Game Designer</footer>
+
+<script>
+  // Hamburger toggle
+  const hamburger = document.querySelector('.hamburger');
+  const menu = document.querySelector('.menu');
+  hamburger.addEventListener('click', () => {
+    menu.classList.toggle('active');
+  });
+
+  // Skill animation
+  const skillCards = document.querySelectorAll('.skill-card');
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const fill = entry.target.querySelector('.skill-fill');
+        const score = entry.target.dataset.score;
+        fill.style.height = score + '%';
+      }
+    });
+  }, {threshold:0.5});
+  skillCards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

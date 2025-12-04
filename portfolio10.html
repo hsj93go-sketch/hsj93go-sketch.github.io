@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Designer Portfolio — UI Kit</title>
+
+<!-- UIkit CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.5/dist/css/uikit.min.css" />
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  body { font-family: 'Inter', sans-serif; background:#0a0a23; color:#e6eef8; margin:0; }
+  a { text-decoration:none; }
+
+  /* NAVBAR */
+  .uk-navbar-container { background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); }
+  .uk-navbar-item { color:#60a5fa; font-weight:700; }
+  .uk-navbar-nav > li > a { color:#e6eef8; font-weight:500; }
+  .uk-border-rounded { border-radius:50%; }
+  .uk-navbar-nav { padding-right: 1em; }
+  .uk-logo { padding-left: 1em; }
+  .uk-icon { padding-right: 1em; }
+  /* HERO / PARALLAX */
+  .hero {
+    height:90vh;
+    background-image:url('https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1600&q=80');
+    background-attachment: fixed;
+    background-position:center;
+    background-size:cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .hero .lead {
+    background: rgba(0,0,0,0.45);
+    padding:40px 50px;
+    border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  .hero h1 { font-size:clamp(36px,5vw,64px); margin-bottom:12px; text-shadow:0px 2px 0px #5eead4, 2px 0px 0px #5eead4}
+  .hero p { font-size:1.2rem; opacity:0.95; }
+
+  /* SECTIONS */
+  section { padding:80px 20px; }
+  .section-title { text-align:center; font-size:2rem; font-weight:700; margin-bottom:40px; color:#60a5fa; }
+
+  /* PROJECT CARDS */
+  .project-card { background:#11112c; border-radius:12px; overflow:hidden; transition: transform 0.4s, box-shadow 0.4s; }
+  .project-card:hover { transform: translateY(-10px); box-shadow:0 20px 60px rgba(96,165,250,0.25); }
+  .project-card img { width:100%; height:200px; object-fit:cover; }
+
+  /* SKILLS 3D METER */
+  .skills-grid { display:flex; flex-wrap:wrap; gap:36px; justify-content:center; }
+  .skill-card { width:140px; height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .skill-card-inner { width:140px; height:140px; border-radius:50%; background:#11112c; display:flex; align-items:center; justify-content:center; 
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.6); transition: transform 0.6s ease-out; }
+  /* 3D 입체 느낌은 rotateX,Y 대신 살짝 회전만 */
+  .skill-card-inner.active { transform: rotateX(10deg) rotateY(10deg); }
+
+  .skill-svg { width:100px; height:100px; }
+  .skill-label { margin-top:12px; text-align:center; color:#fff; font-weight:700; }
+
+  /* CONTACT CARD */
+  .contact-card { background:#11112c; padding:30px; border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,0.6); max-width:600px; margin:0 auto; text-align:center; }
+
+  /* FOOTER */
+  footer { text-align:center; padding:30px 0; color:#60a5fa; font-weight:600; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="uk-navbar-container uk-navbar-transparent" uk-navbar>
+  <div class="uk-navbar-left">
+    <a class="uk-navbar-item uk-logo" href="#">KITAE</a>
+  </div>
+  <div class="uk-navbar-right">
+    <ul class="uk-navbar-nav uk-visible@m">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="uk-navbar-toggle uk-hidden@m" uk-toggle="target: #offcanvas-nav"><span uk-navbar-toggle-icon></span></a>
+  </div>
+</nav>
+
+<!-- OFFCANVAS MOBILE MENU -->
+<div id="offcanvas-nav" uk-offcanvas="overlay: true">
+  <div class="uk-offcanvas-bar">
+    <ul class="uk-nav uk-nav-default">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <div class="lead">
+    <h1>김기태 — Game Designer</h1>
+    <p>시스템 설계 · 레벨 디자인 · 내러티브 설계<br>플레이어 중심의 몰입 경험 디자인</p>
+    <div style="margin-top:14px;">
+      <a href="#projects" class="uk-button uk-button-primary">포트폴리오 보기</a>
+      <a href="#contact" class="uk-button uk-button-default">연락하기</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="uk-container">
+    <div class="uk-grid-match uk-child-width-1-2@m uk-flex-middle" uk-grid>
+      <div><img src="cari.jpg" alt="profile" class="uk-border-rounded uk-width-1-1"></div>
+      <div>
+        <h4 style="color:#5eead4;">안녕하세요, 김기태입니다</h4>
+        <p>플레이어 경험을 최우선으로 두는 게임 기획자입니다. <strong>밸런스 설계, 레벨 흐름, 보상 시스템</strong> 전문이며, 프로토타이핑과 유저테스트를 통해 최적화된 게임 루프를 구현합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <!-- 예시 스킬 카드 -->
+    <div class="skill-card" data-score="92" data-color="#5eead4">
+      <div class="skill-card-inner">
+        <svg class="skill-svg" viewBox="0 0 120 120">
+          <!-- 눈금 -->
+          <g id="ticks">
+            <!-- 0~100 10단위 눈금 -->
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(0,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(36,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(72,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(108,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(144,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(180,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(216,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(252,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(288,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(324,60,60)"/>
+          </g>
+          <!-- 원형 바 -->
+          <circle cx="60" cy="60" r="50" stroke="#1a1a3d" stroke-width="10" fill="none"></circle>
+          <circle cx="60" cy="60" r="50" stroke="#5eead4" stroke-width="10" fill="none"
+                  stroke-dasharray="314" stroke-dashoffset="314"></circle>
+          <!-- 바늘 -->
+          <line x1="60" y1="60" x2="60" y2="15" stroke="#5eead4" stroke-width="3" transform="rotate(0,60,60)"/>
+          <!-- 퍼센트 -->
+          <text x="60" y="68" text-anchor="middle" font-size="20" fill="#fff">0%</text>
+        </svg>
+      </div>
+      <div class="skill-label">Game Design</div>
+    </div>
+    <!-- 다른 스킬도 동일 구조, data-score와 data-color만 변경 -->
+    <div class="skill-card" data-score="86" data-color="#eead45">
+      <div class="skill-card-inner">
+        <svg class="skill-svg" viewBox="0 0 120 120">
+          <!-- 눈금 -->
+          <g id="ticks">
+            <!-- 0~100 10단위 눈금 -->
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(0,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(36,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(72,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(108,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(144,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(180,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(216,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(252,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(288,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(324,60,60)"/>
+          </g>
+          <!-- 원형 바 -->
+          <circle cx="60" cy="60" r="50" stroke="#1a1a3d" stroke-width="10" fill="none"></circle>
+          <circle cx="60" cy="60" r="50" stroke="#5eead4" stroke-width="10" fill="none"
+                  stroke-dasharray="314" stroke-dashoffset="314"></circle>
+          <!-- 바늘 -->
+          <line x1="60" y1="60" x2="60" y2="15" stroke="#5eead4" stroke-width="3" transform="rotate(0,60,60)"/>
+          <!-- 퍼센트 -->
+          <text x="60" y="68" text-anchor="middle" font-size="20" fill="#fff">0%</text>
+        </svg>
+      </div>
+      <div class="skill-label">Level Design</div>
+    </div>
+    <div class="skill-card" data-score="95" data-color="#ad456c">
+      <div class="skill-card-inner">
+        <svg class="skill-svg" viewBox="0 0 120 120">
+          <!-- 눈금 -->
+          <g id="ticks">
+            <!-- 0~100 10단위 눈금 -->
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(0,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(36,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(72,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(108,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(144,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(180,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(216,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(252,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(288,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(324,60,60)"/>
+          </g>
+          <!-- 원형 바 -->
+          <circle cx="60" cy="60" r="50" stroke="#1a1a3d" stroke-width="10" fill="none"></circle>
+          <circle cx="60" cy="60" r="50" stroke="#5eead4" stroke-width="10" fill="none"
+                  stroke-dasharray="314" stroke-dashoffset="314"></circle>
+          <!-- 바늘 -->
+          <line x1="60" y1="60" x2="60" y2="15" stroke="#5eead4" stroke-width="3" transform="rotate(0,60,60)"/>
+          <!-- 퍼센트 -->
+          <text x="60" y="68" text-anchor="middle" font-size="20" fill="#fff">0%</text>
+        </svg>
+      </div>
+      <div class="skill-label">Documentation</div>
+    </div>
+    <div class="skill-card" data-score="88" data-color="#4a56cd">
+      <div class="skill-card-inner">
+        <svg class="skill-svg" viewBox="0 0 120 120">
+          <!-- 눈금 -->
+          <g id="ticks">
+            <!-- 0~100 10단위 눈금 -->
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(0,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(36,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(72,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(108,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(144,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(180,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(216,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(252,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(288,60,60)"/>
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#333" stroke-width="2" transform="rotate(324,60,60)"/>
+          </g>
+          <!-- 원형 바 -->
+          <circle cx="60" cy="60" r="50" stroke="#1a1a3d" stroke-width="10" fill="none"></circle>
+          <circle cx="60" cy="60" r="50" stroke="#5eead4" stroke-width="10" fill="none"
+                  stroke-dasharray="314" stroke-dashoffset="314"></circle>
+          <!-- 바늘 -->
+          <line x1="60" y1="60" x2="60" y2="15" stroke="#5eead4" stroke-width="3" transform="rotate(0,60,60)"/>
+          <!-- 퍼센트 -->
+          <text x="60" y="68" text-anchor="middle" font-size="20" fill="#fff">0%</text>
+        </svg>
+      </div>
+      <div class="skill-label">Unity 3D</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Selected Projects</h2>
+  <div class="uk-container">
+    <div class="uk-child-width-1-3@m uk-grid-small uk-grid-match" uk-grid>
+      <div>
+        <div class="project-card uk-card uk-card-default">
+          <div class="uk-card-media-top"><img src="game01.jpg" alt=""></div>
+          <div class="uk-card-body">
+            <h4 class="uk-card-title">Action RPG — Combat Prototype</h4>
+            <p>스킬 트리 설계 · 밸런스 셋업 · PvE 레벨 디자인</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="project-card uk-card uk-card-default">
+          <div class="uk-card-media-top"><img src="game02.jpg" alt=""></div>
+          <div class="uk-card-body">
+            <h4 class="uk-card-title">Puzzle Adventure</h4>
+            <p>레벨 커브 최적화 · UX 튜닝 · 직관적 튜토리얼 설계</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="project-card uk-card uk-card-default">
+          <div class="uk-card-media-top"><img src="game03.jpg" alt=""></div>
+          <div class="uk-card-body">
+            <h4 class="uk-card-title">City Sim — Economy Model</h4>
+            <p>자원 흐름·보상 설계 · 장기 유지 설계</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Contact & Links</h2>
+  <div class="contact-card">
+    <h4 style="color:#60a5fa;">Let's build something together</h4>
+    <p>문의: <a href="mailto:kitae@example.com" style="color:#5eead4;">kitae@example.com</a></p>
+    <p>SNS: <a href="#" style="color:#f472b6;">Instagram</a> · <a href="#" style="color:#60a5fa;">X</a> · <a href="#" style="color:#5eead4;">ArtStation</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>© 2025 김기태 — Game Designer</footer>
+
+<!-- UIkit JS -->
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.21.5/dist/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.21.5/dist/js/uikit-icons.min.js"></script>
+
+<script>
+  // Smooth scroll for internal links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+    anchor.addEventListener('click', function(e){
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+// 3D Skills animation with gauge & needle
+const skillCards = document.querySelectorAll('.skill-card');
+skillCards.forEach(card=>{
+  const svg = card.querySelector('.skill-svg');
+  const circle = svg.querySelectorAll('circle')[1]; // progress circle
+  const needle = svg.querySelector('line'); // needle line
+  const text = svg.querySelector('text'); // percent text
+  const score = card.dataset.score;
+  const color = card.dataset.color;
+  const circumference = 2 * Math.PI * 50;
+
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        card.querySelector('.skill-card-inner').classList.add('active'); // 살짝 회전
+        let progress = 0;
+        const interval = setInterval(()=>{
+          if(progress >= score){ clearInterval(interval); return; }
+          progress++;
+          const offset = circumference * (1 - progress / 100);
+          circle.style.strokeDashoffset = offset;
+          circle.style.stroke = color;
+          text.textContent = progress + '%';
+          needle.setAttribute('transform', `rotate(${progress*1.8},60,60)`);
+        }, 15);
+      }
+    });
+  }, {threshold:0.5});
+  observer.observe(card);
+});
+</script>
+</body>
+</html>

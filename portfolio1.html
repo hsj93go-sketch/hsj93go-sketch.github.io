@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Designer Portfolio — Donut Skill (SVG)</title>
+
+  <!-- Bulma -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg1: #090b28;
+      --bg2: #1c103f;
+      --accent: #33a2ff;
+      --glass: rgba(255,255,255,0.06);
+    }
+
+    /* Background gradient (몽환적) */
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #fff;
+      background: linear-gradient(120deg, #070718 0%, #221036 50%, #3d2a56 100%);
+      background-size: 300% 300%;
+      animation: bgMove 14s ease infinite;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%;}
+      50% { background-position: 100% 50%;}
+      100% { background-position: 0% 50%;}
+    }
+
+    .navbar { background: rgba(0,0,0,0.28); backdrop-filter: blur(6px); }
+    .navbar a.navbar-item { color: #e8f5ff; font-weight:700; }
+    .navbar a.navbar-item:hover { color:#333; }
+    main.container { padding-top: 88px; padding-bottom: 60px; }
+
+    /* Intro */
+    .intro-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+      transition-duration: 0.8s;
+    }
+    .intro-card:hover h1.title.is-3, .intro-card:hover h2.subtitle.is-5 {
+        color: #fff;
+    } 
+    .profile-img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(50,200,255,0.08), inset 0 1px 0 rgba(255,255,255,0.02);
+      border: 4px solid rgba(255,255,255,0.03);
+    }
+
+    /* Skills (도넛 SVG) */
+    .skills-wrap { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:center; }
+
+    .donut-card{
+      width: 160px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      padding:12px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 30px rgba(2,10,30,0.35);
+    }
+
+    /* SVG sizing */
+    .progress-svg { width: 120px; height: 120px; display:block; }
+    .donut-center {
+      position: relative;
+      width: 120px; height:120px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .donut-perc {
+      position: absolute;
+      font-weight:800;
+      font-size:18px;
+      color: #e9f7ff;
+      text-shadow: 0 4px 14px rgba(51,162,255,0.12);
+    }
+    .skill-name { margin-top:6px; font-weight:700; font-size:14px; color:#dfeefd; text-align:center; }
+
+    #portfolio h3.title, #portfolio p.subtitle { padding-top: 1em; }
+    .title, .subtitle { color: #9c9c9c; text-shadow:0.02em 0.02em #fff; }
+
+    /* circle base style */
+    .progress-circle-bg {
+      fill: none;
+      stroke: rgba(255,255,255,0.06);
+      stroke-width: 12;
+    }
+    .progress-circle {
+      fill: none;
+      stroke-linecap: round;
+      stroke-width: 12;
+      /* transition for smooth fill */
+      transition: stroke-dashoffset 1.4s cubic-bezier(.2,.9,.2,1), stroke 0.4s;
+      transform-origin: 60px 60px;
+      transform: rotate(-90deg);
+    }
+
+    /* small screens */
+    @media (max-width: 768px) {
+      .navbar a.navbar-item { color: #333; }
+      .profile-img { width: 160px; height:160px; }
+      .donut-card { width: 140px; }
+      .progress-svg { width: 100px; height:100px; }
+      .donut-center { width:100px; height:100px; }
+    }
+
+    footer { padding:20px 0; text-align:center; color:rgba(255,255,255,0.6); font-size:13px; }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="#">김기태 · Game Designer</a>
+      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div id="navMenu" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#intro">Intro</a>
+        <a class="navbar-item" href="#skills">Skills</a>
+        <a class="navbar-item" href="#portfolio">Portfolio</a>
+        <a class="navbar-item" href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main -->
+<main class="container">
+
+  <!-- Intro -->
+  <section id="intro" class="section">
+    <div class="columns is-vcentered">
+      <div class="column is-4 has-text-centered">
+        <div class="intro-card">
+          <figure class="image is-inline-block">
+            <img class="profile-img" src="cari.jpg" alt="프로필 사진">
+          </figure>
+        </div>
+      </div>
+      <div class="column is-8">
+        <div class="intro-card">
+          <h1 class="title is-3">안녕하세요 — 김기태</h1>
+          <h2 class="subtitle is-5">감성적인 시스템과 몰입형 레벨을 설계하는 게임 기획자</h2>
+          <p>플레이어 경험(UX) 중심의 기획과 고유한 게임 루프 설계에 관심이 많습니다. 다양한 장르(액션, 퍼즐, 시뮬레이션)에서의 실무 경험을 통해 밸런스와 스토리 모두를 고려한 설계를 지향합니다.</p>
+          <div style="margin-top:14px;">
+            <a class="button is-primary" href="#portfolio">포트폴리오 보기</a>
+            <a class="button is-light" href="#contact">연락하기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section">
+    <div class="container has-text-centered">
+      <h2 class="title is-3">Skills & Ability</h2>
+      <p class="subtitle is-6">도넛형 게이지가 능력치만큼 채워지는 애니메이션 (5초 간격 반복)</p>
+
+      <div class="skills-wrap" role="list" aria-label="Skills list">
+        <!-- 각 donut-card에는 data-score(0~100)와 data-color를 넣음 -->
+        <div class="donut-card" data-score="90" data-color="#34d6ff" role="listitem" aria-label="Game Design 90%">
+          <div class="donut-center">
+            <!-- SVG: viewBox 0 0 120 120, radius 54 (center 60,60) -->
+            <svg class="progress-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="progress-circle-bg" cx="60" cy="60" r="54"></circle>
+              <circle class="progress-circle" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="donut-perc">0%</div>
+          </div>
+          <div class="skill-name">Game Design</div>
+        </div>
+
+        <div class="donut-card" data-score="85" data-color="#a456ff" role="listitem" aria-label="Level Design 85%">
+          <div class="donut-center">
+            <svg class="progress-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="progress-circle-bg" cx="60" cy="60" r="54"></circle>
+              <circle class="progress-circle" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="donut-perc">0%</div>
+          </div>
+          <div class="skill-name">Level Design</div>
+        </div>
+
+        <div class="donut-card" data-score="75" data-color="#ff7de3" role="listitem" aria-label="Unity 75%">
+          <div class="donut-center">
+            <svg class="progress-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="progress-circle-bg" cx="60" cy="60" r="54"></circle>
+              <circle class="progress-circle" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="donut-perc">0%</div>
+          </div>
+          <div class="skill-name">Unity / Prototype</div>
+        </div>
+
+        <div class="donut-card" data-score="95" data-color="#ffd84b" role="listitem" aria-label="Documentation 95%">
+          <div class="donut-center">
+            <svg class="progress-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="progress-circle-bg" cx="60" cy="60" r="54"></circle>
+              <circle class="progress-circle" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="donut-perc">0%</div>
+          </div>
+          <div class="skill-name">Documentation / GDD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="section">
+    <div class="container has-text-centered">
+      <h2 class="title is-3">Portfolio</h2>
+      <div class="columns is-multiline">
+        <div class="column is-3">
+          <figure class="image is-4by3"><img src="game01.jpg" alt="Project A"></figure>
+          <h3 class="title is-6">Project A</h3>
+          <p class="subtitle is-7">액션 RPG 시스템 기획 · 레이드 기획</p>
+        </div>
+        <div class="column is-3">
+          <figure class="image is-4by3"><img src="game02.jpg" alt="Project B"></figure>
+          <h3 class="title is-6">Project B</h3>
+          <p class="subtitle is-7">플랫폼 레벨 디자인</p>
+        </div>
+        <div class="column is-3">
+          <figure class="image is-4by3"><img src="game03.jpg" alt="Project C"></figure>
+          <h3 class="title is-6">Project C</h3>
+          <p class="subtitle is-7">캐주얼 UX / 레벨 튜닝</p>
+        </div>
+        <div class="column is-3">
+          <figure class="image is-4by3"><img src="game04.jpg" alt="Project D"></figure>
+          <h3 class="title is-6">Project D</h3>
+          <p class="subtitle is-7">경제 시스템 설계</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container has-text-centered">
+      <h2 class="title is-3">Contact</h2>
+      <p class="subtitle is-6">함께할 프로젝트가 있다면 메일로 편하게 연락 주세요.</p>
+
+      <div style="margin-top:18px;">
+        <a class="button is-white is-rounded" href="mailto:you@example.com"><i class="fa-regular fa-envelope"></i>&nbsp;&nbsp;you@example.com</a>
+      </div>
+
+      <div style="margin-top:18px;" class="sns-icons">
+        <a href="#" aria-label="Instagram" class="has-text-white"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="X (Twitter)" class="has-text-white"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube" class="has-text-white"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> 김기태 — Game Designer
+</footer>
+
+<script>
+  // Bulma navbar burger (mobile)
+  document.addEventListener('DOMContentLoaded', () => {
+    const burgers = Array.from(document.querySelectorAll('.navbar-burger'));
+    burgers.forEach(b => {
+      b.addEventListener('click', () => {
+        const target = b.dataset.target;
+        const $target = document.getElementById(target) || document.querySelector('.navbar-menu');
+        b.classList.toggle('is-active');
+        $target.classList.toggle('is-active');
+      });
+    });
+
+    // ---- SVG Donut animation logic ----
+    // For each .donut-card:
+    // - find the <circle class="progress-circle"> element
+    // - compute circumference = 2 * PI * r
+    // - set stroke-dasharray = circumference
+    // - initialize stroke-dashoffset = circumference (empty)
+    // - to fill to 'score' percent, set stroke-dashoffset = circumference * (1 - score/100)
+    // - repeat every 5s: reset to full and then animate to target (staggered)
+    const donutCards = Array.from(document.querySelectorAll('.donut-card'));
+
+    function setupDonuts() {
+      donutCards.forEach(card => {
+        const svg = card.querySelector('svg');
+        const progress = card.querySelector('.progress-circle');
+        const bg = card.querySelector('.progress-circle-bg');
+        const percEl = card.querySelector('.donut-perc');
+
+        // radius from SVG circle r attribute (54)
+        const r = progress.getAttribute('r') || 54;
+        const radius = Number(r);
+        const circumference = 2 * Math.PI * radius;
+
+        // apply stroke-dasharray
+        progress.style.strokeDasharray = `${circumference} ${circumference}`;
+        // initial (hidden)
+        progress.style.strokeDashoffset = `${circumference}`;
+
+        // color from data-color or CSS fallback
+        const color = card.dataset.color || '#33a2ff';
+        progress.style.stroke = color;
+        // optional: bg stroke color
+        bg.style.stroke = 'rgba(255,255,255,0.06)';
+
+        // store computed values on element for later
+        card._donut = {progress, circumference, percEl};
+      });
+    }
+
+    function animateAllDonuts() {
+      donutCards.forEach((card, idx) => {
+        const {progress, circumference, percEl} = card._donut;
+        const score = Math.max(0, Math.min(100, Number(card.dataset.score || 0)));
+        // reset first (fully hidden)
+        progress.style.transition = 'none';
+        progress.style.strokeDashoffset = `${circumference}`;
+        if (percEl) percEl.textContent = `0%`;
+
+        // staggered animation
+        const delay = idx * 220; // 220ms stagger
+        setTimeout(() => {
+          // enable transition then apply target
+          progress.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.2,.9,.2,1), stroke 0.4s';
+          const offset = circumference * (1 - score / 100);
+          progress.style.strokeDashoffset = `${offset}`;
+
+          // animate number increment (simple)
+          if (percEl) {
+            let start = 0;
+            const duration = 1400;
+            const startTime = performance.now();
+            function step(now) {
+              const t = Math.min(1, (now - startTime) / duration);
+              // easeOutQuad
+              const eased = 1 - (1 - t) * (1 - t);
+              const current = Math.floor(eased * score);
+              percEl.textContent = `${current}%`;
+              if (t < 1) requestAnimationFrame(step);
+              else percEl.textContent = `${score}%`;
+            }
+            requestAnimationFrame(step);
+          }
+        }, delay);
+      });
+    }
+
+    // initialize
+    setupDonuts();
+    // first animate
+    setTimeout(animateAllDonuts, 300);
+
+    // repeat every 5 seconds
+    setInterval(() => {
+      // reset visuals quickly then animate
+      donutCards.forEach(card => {
+        const {progress, circumference, percEl} = card._donut;
+        progress.style.transition = 'stroke-dashoffset 0.25s ease';
+        progress.style.strokeDashoffset = `${circumference}`;
+        if (percEl) percEl.textContent = `0%`;
+      });
+      setTimeout(() => animateAllDonuts(), 350);
+    }, 5000);
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Designer Portfolio</title>
+  
+  <!-- Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a23;
+      color: #e6eef8;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      padding: 0 20px;
+    }
+    nav .brand-logo { color: #60a5fa; font-weight:700; }
+    nav .sidenav li a { color:#fff; }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 90vh;
+      background-image: url('https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1600&q=80');
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center;
+      color:#fff;
+    }
+    .hero .lead {
+      background: rgba(0,0,0,0.45);
+      padding:30px 40px;
+      border-radius:12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .hero h1 { font-size:clamp(36px,5vw,64px); margin-bottom:12px; }
+    .hero p { font-size:1.2rem; opacity:0.95; }
+
+    /* ===== Sections ===== */
+    section { padding:80px 20px; }
+    .section-title { text-align:center; font-size:2rem; font-weight:700; margin-bottom:40px; color:#60a5fa; }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display:flex; flex-wrap:wrap; gap:36px; justify-content:center;
+    }
+    .skill-card {
+      width:140px; height:140px; position:relative; border-radius:12px;
+      background: #11112c; display:flex; justify-content:center; align-items:center;
+      flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    }
+    .skill-bar-bg {
+      width:80px; height:80px; border-radius:50%; background:#1a1a3d; position:relative;
+    }
+    .skill-bar-fill {
+      width:80px; height:80px; border-radius:50%; clip: rect(0px,80px,80px,40px);
+      position:absolute; top:0; left:0;
+      transform: rotate(0deg);
+      transform-origin:center center;
+      transition: transform 1.5s cubic-bezier(.5,.1,.3,1);
+    }
+    .skill-bar-fill .semi-circle {
+      width:80px; height:80px; border-radius:50%;
+      border:6px solid #60a5fa;
+      border-left-color: transparent; border-bottom-color: transparent;
+      position:absolute; top:0; left:0;
+    }
+    .skill-label { margin-top:12px; font-weight:700; text-align:center; color:#fff; }
+
+    .card .card-content { color:navy; }
+    .btn-flat { border: 2px solid rgba(33,150,243,0.65); line-height: 32px; }
+
+    /* ===== PROJECT CARDS ===== */
+    .project-card { cursor:pointer; transition: transform 0.4s, box-shadow 0.4s; }
+    .project-card:hover { transform: translateY(-10px); box-shadow:0 20px 60px rgba(96,165,250,0.25); }
+
+    /* ===== CONTACT ===== */
+    .contact-card { background:#11112c; padding:30px; border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,0.6); max-width:600px; margin:0 auto; text-align:center; }
+
+    /* ===== FOOTER ===== */
+    footer { padding:24px; text-align:center; color:#9fb7d8; background:#0a0a23; }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-wrapper">
+      <a href="#!" class="brand-logo">KITAE</a>
+      <a href="#" data-target="mobile-menu" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <ul class="sidenav" id="mobile-menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="lead">
+      <h1>김기태 — Game Designer</h1>
+      <p>시스템 설계 · 레벨 디자인 · 내러티브 설계<br>플레이어 중심의 감성 설계로 몰입을 만듭니다</p>
+      <div style="margin-top:14px;">
+        <a href="#projects" class="btn blue">포트폴리오 보기</a>
+        <a href="#contact" class="btn-flat white-text" style="margin-left:10px;">연락하기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="container">
+      <div class="row valign-wrapper">
+        <div class="col s12 m5">
+          <img src="cari.jpg" alt="profile" class="responsive-img" style="border-radius:10px;">
+        </div>
+        <div class="col s12 m7">
+          <h5 style="color:#5eead4;">안녕하세요, 김기태입니다</h5>
+          <p>플레이어 경험(UX)을 최우선으로 두는 게임 기획자입니다. <strong>밸런스 설계, 레벨 흐름, 보상 시스템</strong> 설계 전문이며, 프로토타이핑과 유저테스트로 최적화된 게임 루프를 구현합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card" data-score="92" data-color="#5eead4"><div class="skill-bar-bg"><div class="skill-bar-fill"><div class="semi-circle"></div></div></div><div class="skill-label">Game System</div></div>
+      <div class="skill-card" data-score="87" data-color="#60a5fa"><div class="skill-bar-bg"><div class="skill-bar-fill"><div class="semi-circle"></div></div></div><div class="skill-label">Level Design</div></div>
+      <div class="skill-card" data-score="78" data-color="#f472b6"><div class="skill-bar-bg"><div class="skill-bar-fill"><div class="semi-circle"></div></div></div><div class="skill-label">Narrative Design</div></div>
+      <div class="skill-card" data-score="84" data-color="#fca311"><div class="skill-bar-bg"><div class="skill-bar-fill"><div class="semi-circle"></div></div></div><div class="skill-label">Economy</div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Selected Projects</h2>
+    <div class="container">
+      <div class="row">
+        <div class="col s12 m6 l4">
+          <div class="card project-card">
+            <div class="card-image">
+              <img src="game01.jpg">
+            </div>
+            <div class="card-content">
+              <span class="card-title">Action RPG — Combat Prototype</span>
+              <p>스킬 트리 설계 · 밸런스 셋업 · PvE 레벨 디자인</p>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card project-card">
+            <div class="card-image"><img src="game02.jpg"></div>
+            <div class="card-content">
+              <span class="card-title">Puzzle Adventure</span>
+              <p>레벨 커브 최적화 · UX 튜닝 · 직관적 튜토리얼 설계</p>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m6 l4">
+          <div class="card project-card">
+            <div class="card-image"><img src="game03.jpg"></div>
+            <div class="card-content">
+              <span class="card-title">City Sim — Economy Model</span>
+              <p>자원 흐름·보상 설계 · 장기 유지 설계</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact & Links</h2>
+    <div class="contact-card">
+      <h5 style="color:#60a5fa;">Let's build something together</h5>
+      <p>문의: <a href="mailto:kitae@example.com" style="color:#5eead4;">kitae@example.com</a></p>
+      <p>SNS: <a href="#" style="color:#f472b6;">Instagram</a> · <a href="#" style="color:#60a5fa;">X</a> · <a href="#" style="color:#5eead4;">ArtStation</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>© 2025 김기태 — Game Designer</footer>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+  <script>
+    // Initialize sidenav
+    document.addEventListener('DOMContentLoaded', function() {
+      var elems = document.querySelectorAll('.sidenav');
+      M.Sidenav.init(elems);
+    });
+
+    // Skill bar animation on scroll
+    const skillCards = document.querySelectorAll('.skill-card');
+    const skillObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.querySelector('.skill-bar-fill').style.transform = `rotate(${entry.target.dataset.score*1.8}deg)`;
+        }
+      });
+    },{threshold:0.5});
+    skillCards.forEach(card=>skillObserver.observe(card));
+  </script>
+</body>
+</html>
